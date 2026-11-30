@@ -31,6 +31,8 @@ internal class Program {
             .OrderByDescending(name => int.Parse(name[3..]))
             .FirstOrDefault() ?? throw new Exception("No valid Day directories found");
 
+        InputLoader.EnsureInput(projectDir, highestYear, highestDayDirectory);
+
         string highestDayClassName = highestDayDirectory;
 
         // Find the Day class with the matching name
