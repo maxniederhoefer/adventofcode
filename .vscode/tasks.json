@@ -16,6 +16,36 @@
                 "kind": "build",
                 "isDefault": true
             }
+        },
+        {
+            "label": "new day",
+            "detail": "Create {year}/DayXX/DayXX.cs from Template.cs and download the input",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "${workspaceFolder}/bin/Debug/net10.0/adventofcode.dll",
+                "new",
+                "${input:year}",
+                "${input:day}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/bin/Debug/net10.0"
+            },
+            "dependsOn": "build",
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "year",
+            "type": "promptString",
+            "description": "Year (e.g. 2025)",
+            "default": "2025"
+        },
+        {
+            "id": "day",
+            "type": "promptString",
+            "description": "Day (e.g. 3)"
         }
     ]
 }
