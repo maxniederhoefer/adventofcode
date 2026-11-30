@@ -1,5 +1,5 @@
 {
-    "version": "1.0.0",
+    "version": "0.2.0",
     "configurations": [
         {
             "name": "Run latest day",
@@ -12,6 +12,31 @@
             "cwd": "${workspaceFolder}/bin/Debug/net8.0",
             "console": "integratedTerminal",
             "stopAtEntry": false
+        },
+        {
+            "name": "Run specific day",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/bin/Debug/net8.0/adventofcode.dll",
+            "args": ["${input:year}", "${input:day}"],
+            "cwd": "${workspaceFolder}/bin/Debug/net8.0",
+            "console": "integratedTerminal",
+            "stopAtEntry": false
+        }
+    ],
+    "inputs": [
+        {
+            "id": "year",
+            "type": "promptString",
+            "description": "Year (e.g. 2024)",
+            "default": "2024"
+        },
+        {
+            "id": "day",
+            "type": "promptString",
+            "description": "Day (e.g. 3) – leave empty for the latest day of that year",
+            "default": ""
         }
     ]
 }

@@ -3,42 +3,64 @@
 namespace adventofcode;
 
 internal class Program {
+    /// <summary>
+    /// Usage:
+    ///   (no args)      -> runs the latest day of the latest year
+    ///   2024 3         -> runs 2024/Day03
+    ///   2024           -> runs the latest day of 2024
+    /// </summary>
     static void Main(string[] args) {
-        var lastDay = GetLastDayInstance();
-        lastDay?.GetFirstPart();
-        lastDay?.GetSecondPart();
+        var day = GetDayInstance(args);
+        day.GetFirstPart();
+        day.GetSecondPart();
     }
 
-    static dynamic GetLastDayInstance() {
+    static IDay GetDayInstance(string[] args) {
         var workingDir = Environment.CurrentDirectory;
-        string projectDir = Directory.GetParent(workingDir).Parent.Parent.FullName;
-        string[] directories = Directory.GetDirectories(projectDir);
+        string projectDir = Directory.GetParent(workingDir)!.Parent!.Parent!.FullName;
 
-        // Find the Year directory with the highest number
-        string highestYear = directories
+        string year = args.Length > 0 && !string.IsNullOrWhiteSpace(args[0])
+            ? args[0].Trim()
+            : GetHighestYear(projectDir);
+
+        string dayDirectory = args.Length > 1 && !string.IsNullOrWhiteSpace(args[1])
+            ? $"Day{int.Parse(args[1].Trim()):00}"
+            : GetHighestDay(projectDir, year);
+
+        if (!Directory.Exists(Path.Combine(projectDir, year, dayDirectory))) {
+            throw new Exception($"Directory {year}/{dayDirectory} not found");
+        }
+
+        Console.WriteLine($"Running {year}/{dayDirectory}");
+
+        InputLoader.EnsureInput(projectDir, year, dayDirectory);
+
+        // Match the full name, because class names like "Day01" exist in several years
+        string fullName = $"adventofcode._{year}.{dayDirectory}";
+        Type dayType = Assembly.GetExecutingAssembly().GetType(fullName)
+            ?? throw new Exception($"Day class {fullName} not found in assembly");
+
+        return (IDay)Activator.CreateInstance(dayType)!;
+    }
+
+    static string GetHighestYear(string projectDir) {
+        return Directory.GetDirectories(projectDir)
             .Select(Path.GetFileName)
             .Where(name => int.TryParse(name, out _))
-            .OrderByDescending(name => int.Parse(name))
+            .OrderByDescending(name => int.Parse(name!))
             .FirstOrDefault() ?? throw new Exception("No valid year directories found");
+    }
 
-        string yearDirectoryPath = Path.Combine(projectDir, highestYear);
-        string[] dayDirectories = Directory.GetDirectories(yearDirectoryPath, "Day*");
+    static string GetHighestDay(string projectDir, string year) {
+        string yearDirectoryPath = Path.Combine(projectDir, year);
+        if (!Directory.Exists(yearDirectoryPath)) {
+            throw new Exception($"Year directory {year} not found");
+        }
 
-        // Find the Day directory with the highest number
-        string highestDayDirectory = dayDirectories
+        return Directory.GetDirectories(yearDirectoryPath, "Day*")
             .Select(Path.GetFileName)
-            .Where(name => name.StartsWith("Day") && int.TryParse(name[3..], out _))
-            .OrderByDescending(name => int.Parse(name[3..]))
-            .FirstOrDefault() ?? throw new Exception("No valid Day directories found");
-
-        InputLoader.EnsureInput(projectDir, highestYear, highestDayDirectory);
-
-        string highestDayClassName = highestDayDirectory;
-
-        // Find the Day class with the matching name
-        Type highestDayType = Assembly.GetExecutingAssembly().GetTypes()
-            .FirstOrDefault(t => t.Name == highestDayClassName) ?? throw new Exception($"Day class {highestDayClassName} not found in assembly");
-
-        return Activator.CreateInstance(highestDayType);
+            .Where(name => int.TryParse(name![3..], out _))
+            .OrderByDescending(name => int.Parse(name![3..]))
+            .FirstOrDefault() ?? throw new Exception($"No valid Day directories found in {year}");
     }
 }
