@@ -1,10 +1,9 @@
 ﻿namespace adventofcode._2022;
 
-public class Day01 : IDay {
-    string path = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName, "2022", "Day01", "input.txt");
+public class Day01 : Day {
 
-    public void GetFirstPart() {
-        string[] lines = File.ReadAllLines(path);
+    public override void GetFirstPart() {
+        string[] lines = File.ReadAllLines(InputPath);
 
         int maxCalories = 0;
         int currentCalories = 0;
@@ -28,8 +27,8 @@ public class Day01 : IDay {
         Console.WriteLine("Part1: " + maxCalories);
     }
 
-    public void GetSecondPart() {
-        string[] lines = File.ReadAllLines(path);
+    public override void GetSecondPart() {
+        string[] lines = File.ReadAllLines(InputPath);
 
         List<int> elfCalories = new();
         int currentCalories = 0;

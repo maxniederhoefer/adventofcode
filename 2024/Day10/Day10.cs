@@ -1,10 +1,9 @@
 ﻿namespace adventofcode._2024;
 
-public class Day10 : IDay {
-    string path = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName, "2024", "Day10", "input.txt");
+public class Day10 : Day {
 
-    public void GetFirstPart() {
-        List<string> map = new(File.ReadAllLines(path));
+    public override void GetFirstPart() {
+        List<string> map = new(File.ReadAllLines(InputPath));
         int x = map.Count;
         int y = map[0].Length;
         int totalScore = 0;
@@ -20,8 +19,8 @@ public class Day10 : IDay {
         Console.WriteLine("Part 1: " + totalScore);
     }
 
-    public void GetSecondPart() {
-        List<string> map = new(File.ReadAllLines(path));
+    public override void GetSecondPart() {
+        List<string> map = new(File.ReadAllLines(InputPath));
         int x = map.Count;
         int y = map[0].Length;
         int totalRating = 0;

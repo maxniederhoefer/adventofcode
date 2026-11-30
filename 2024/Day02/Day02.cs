@@ -1,12 +1,11 @@
 ﻿namespace adventofcode._2024;
 
-public class Day02 : IDay {
-    string path = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName, "2024", "Day02", "input.txt");
+public class Day02 : Day {
 
-    public void GetFirstPart() {
+    public override void GetFirstPart() {
         int safeReports = 0;
 
-        foreach (var report in File.ReadAllLines(path)) {
+        foreach (var report in File.ReadAllLines(InputPath)) {
             var levels = report.Split(' ').Select(int.Parse).ToArray();
             if (IsSafe(levels)) {
                 safeReports++;
@@ -16,10 +15,10 @@ public class Day02 : IDay {
         Console.WriteLine("Part 1: " + safeReports);
     }
 
-    public void GetSecondPart() {
+    public override void GetSecondPart() {
         int safeReports = 0;
 
-        foreach (var report in File.ReadAllLines(path)) {
+        foreach (var report in File.ReadAllLines(InputPath)) {
             var levels = report.Split(' ').Select(int.Parse).ToArray();
 
             if (IsSafe(levels) || CanBeMadeSafe(levels)) {

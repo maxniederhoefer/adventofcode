@@ -1,10 +1,9 @@
 ﻿namespace adventofcode._2024;
 
-public class Day09 : IDay {
-    string path = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName, "2024", "Day09", "input.txt");
+public class Day09 : Day {
 
-    public void GetFirstPart() {
-        string input = File.ReadAllText(path).Trim();
+    public override void GetFirstPart() {
+        string input = File.ReadAllText(InputPath).Trim();
 
         List<string> disk = new();
         int fileId = 0;
@@ -78,8 +77,8 @@ public class Day09 : IDay {
         Console.WriteLine("Part 1: " + checksum);
     }
 
-    public void GetSecondPart() {
-        string input = File.ReadAllText(path).Trim();
+    public override void GetSecondPart() {
+        string input = File.ReadAllText(InputPath).Trim();
 
         List<string> disk = new();
         int fileId = 0;

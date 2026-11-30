@@ -1,12 +1,11 @@
 ﻿namespace adventofcode._2022;
 
-public class Day02 : IDay {
-    string path = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName, "2022", "Day02", "input.txt");
+public class Day02 : Day {
 
-    public void GetFirstPart() {
+    public override void GetFirstPart() {
         int totalScore = 0;
 
-        foreach (string line in File.ReadAllLines(path)) {
+        foreach (string line in File.ReadAllLines(InputPath)) {
             var moves = line.Split(' ');
 
             char opponent = moves[0][0];
@@ -18,10 +17,10 @@ public class Day02 : IDay {
         Console.WriteLine("Part1: " + totalScore);
     }
 
-    public void GetSecondPart() {
+    public override void GetSecondPart() {
         int totalScore = 0;
 
-        foreach (string line in File.ReadAllLines(path)) {
+        foreach (string line in File.ReadAllLines(InputPath)) {
             var moves = line.Split(' ');
 
             char opponent = moves[0][0];

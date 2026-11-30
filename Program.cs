@@ -15,7 +15,7 @@ internal class Program {
         day.GetSecondPart();
     }
 
-    static IDay GetDayInstance(string[] args) {
+    static Day GetDayInstance(string[] args) {
         var workingDir = Environment.CurrentDirectory;
         string projectDir = Directory.GetParent(workingDir)!.Parent!.Parent!.FullName;
 
@@ -40,7 +40,9 @@ internal class Program {
         Type dayType = Assembly.GetExecutingAssembly().GetType(fullName)
             ?? throw new Exception($"Day class {fullName} not found in assembly");
 
-        return (IDay)Activator.CreateInstance(dayType)!;
+        var day = (Day)Activator.CreateInstance(dayType)!;
+        day.InputPath = Path.Combine(projectDir, year, dayDirectory, "input.txt");
+        return day;
     }
 
     static string GetHighestYear(string projectDir) {

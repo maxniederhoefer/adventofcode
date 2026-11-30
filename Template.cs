@@ -1,11 +1,11 @@
 ﻿namespace adventofcode;
 
-public class Template : IDay {
-    public void GetFirstPart() {
+public class Template : Day {
+    public override void GetFirstPart() {
         throw new NotImplementedException();
     }
 
-    public void GetSecondPart() {
+    public override void GetSecondPart() {
         throw new NotImplementedException();
     }
 }

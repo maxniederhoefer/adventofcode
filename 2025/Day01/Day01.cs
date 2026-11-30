@@ -1,9 +1,8 @@
 ﻿namespace adventofcode._2025;
 
-public class Day01 : IDay {
-    string path = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName, "2025", "Day01", "input.txt");
-    public void GetFirstPart() {
-        string[] rotations = File.ReadAllLines(path);
+public class Day01 : Day {
+    public override void GetFirstPart() {
+        string[] rotations = File.ReadAllLines(InputPath);
 
         int position = 50;
         int count = 0;
@@ -25,8 +24,8 @@ public class Day01 : IDay {
         Console.WriteLine("Part 1: " + count);
     }
 
-    public void GetSecondPart() {
-        string[] rotations = File.ReadAllLines(path);
+    public override void GetSecondPart() {
+        string[] rotations = File.ReadAllLines(InputPath);
 
         int position = 50;
         int count = 0;

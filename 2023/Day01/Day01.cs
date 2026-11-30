@@ -1,10 +1,9 @@
 ﻿namespace adventofcode._2023;
 
-public class Day01 : IDay {
-    string path = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName, "2023", "Day01", "input.txt");
+public class Day01 : Day {
 
-    public void GetFirstPart() {
-        string[] lines = File.ReadAllLines(path);
+    public override void GetFirstPart() {
+        string[] lines = File.ReadAllLines(InputPath);
         List<int> ints = new();
 
         foreach (var line in lines) {
@@ -18,8 +17,8 @@ public class Day01 : IDay {
         Console.WriteLine("Part1: " + ints.Sum());
     }
 
-    public void GetSecondPart() {
-        string[] lines = File.ReadAllLines(path);
+    public override void GetSecondPart() {
+        string[] lines = File.ReadAllLines(InputPath);
 
         Dictionary<string, string> numbers = new() {
             { "one", "1" },

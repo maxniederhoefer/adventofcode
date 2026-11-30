@@ -2,11 +2,10 @@
 
 namespace adventofcode._2024;
 
-public class Day14 : IDay {
-    string path = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName, "2024", "Day14", "input.txt");
+public class Day14 : Day {
 
-    public void GetFirstPart() {
-        string[] lines = File.ReadAllLines(path);
+    public override void GetFirstPart() {
+        string[] lines = File.ReadAllLines(InputPath);
         List<Robot> robots = new();
 
         var regex = new Regex(@"p=(\d+),(\d+) v=(-?\d+),(-?\d+)");
@@ -53,7 +52,7 @@ public class Day14 : IDay {
         Console.WriteLine("Part 1: " + safetyFactor);
     }
 
-    public void GetSecondPart() {
+    public override void GetSecondPart() {
         throw new NotImplementedException();
     }
 

@@ -1,10 +1,9 @@
 ﻿namespace adventofcode._2023;
 
-public class Day02 : IDay {
-    string path = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName, "2023", "Day02", "input.txt");
+public class Day02 : Day {
 
-    public void GetFirstPart() {
-        string[] lines = File.ReadAllLines(path);
+    public override void GetFirstPart() {
+        string[] lines = File.ReadAllLines(InputPath);
         List<int> erg = new();
 
         var colorLimits = new Dictionary<string, int> {
@@ -46,8 +45,8 @@ public class Day02 : IDay {
         Console.WriteLine("Part1: " + erg.Sum());
     }
 
-    public void GetSecondPart() {
-        string[] lines = File.ReadAllLines(path);
+    public override void GetSecondPart() {
+        string[] lines = File.ReadAllLines(InputPath);
         List<int> erg = new();
 
         foreach (var line in lines) {

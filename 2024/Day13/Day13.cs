@@ -1,10 +1,9 @@
 ﻿namespace adventofcode._2024;
 
-public class Day13 : IDay {
-    string path = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName, "2024", "Day13", "input.txt");
+public class Day13 : Day {
 
-    public void GetFirstPart() {
-        string[] lines = File.ReadAllLines(path);
+    public override void GetFirstPart() {
+        string[] lines = File.ReadAllLines(InputPath);
         var machines = new List<Machine>();
 
         for (int i = 0; i < lines.Length; i += 4) {
@@ -37,7 +36,7 @@ public class Day13 : IDay {
         Console.WriteLine("Part 1: " + totalTokens);
     }
 
-    public void GetSecondPart() {
+    public override void GetSecondPart() {
         throw new NotImplementedException();
     }
 

@@ -2,14 +2,13 @@
 
 namespace adventofcode._2024;
 
-public class Day03 : IDay {
-    string path = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName, "2024", "Day03", "input.txt");
+public class Day03 : Day {
 
-    public void GetFirstPart() {
+    public override void GetFirstPart() {
         string pattern = @"mul\((\d{1,3}),(\d{1,3})\)";
         Regex regex = new(pattern);
 
-        var matches = regex.Matches(File.ReadAllText(path));
+        var matches = regex.Matches(File.ReadAllText(InputPath));
 
         int sum = 0;
 
@@ -23,11 +22,11 @@ public class Day03 : IDay {
         Console.WriteLine("Part 1: " + sum);
     }
 
-    public void GetSecondPart() {
+    public override void GetSecondPart() {
         string pattern = @"(do\(\)|don't\(\)|mul\((\d{1,3}),(\d{1,3})\))";
         Regex regex = new Regex(pattern);
 
-        var matches = regex.Matches(File.ReadAllText(path));
+        var matches = regex.Matches(File.ReadAllText(InputPath));
 
         int sum = 0;
         bool mul = true;

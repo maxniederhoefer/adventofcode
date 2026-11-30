@@ -1,12 +1,11 @@
 ﻿namespace adventofcode._2024;
 
-public class Day07 : IDay {
-    string path = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName, "2024", "Day07", "input.txt");
+public class Day07 : Day {
 
-    public void GetFirstPart() {
+    public override void GetFirstPart() {
         long total = 0;
 
-        foreach (var line in File.ReadLines(path)) {
+        foreach (var line in File.ReadLines(InputPath)) {
             var parts = line.Split(':');
             long targetValue = long.Parse(parts[0].Trim());
             var numbers = Array.ConvertAll(parts[1].Trim().Split(' '), long.Parse);
@@ -19,10 +18,10 @@ public class Day07 : IDay {
         Console.WriteLine("Part 1: " + total);
     }
 
-    public void GetSecondPart() {
+    public override void GetSecondPart() {
         long total = 0;
 
-        foreach (var line in File.ReadLines(path)) {
+        foreach (var line in File.ReadLines(InputPath)) {
             var parts = line.Split(':');
             long targetValue = long.Parse(parts[0].Trim());
             var numbers = Array.ConvertAll(parts[1].Trim().Split(' '), long.Parse);
